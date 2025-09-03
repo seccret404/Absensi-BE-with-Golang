@@ -1,0 +1,33 @@
+services:
+  db:
+    image: mysql
+    container_name: absensi
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: absensi289
+      MYSQL_DATABASE: absensi_db
+      # MYSQL_PASSWORD: password -> if you define user
+
+    ports:
+      - "3307:3306"
+
+    volumes:
+      - mysql_data:/lib/var/mysql
+  
+  phpmyadmin:
+    image: phpmyadmin
+    container_name: absensi_pma
+    restart: always
+    depends_on:
+      - db
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      MYSQL_ROOT_PASSWORD: absensi289
+    ports:
+      - "8080:80"
+
+
+volumes:
+  mysql_data:
+  phpmyadmin:
